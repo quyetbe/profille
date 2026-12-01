@@ -137,8 +137,7 @@ export default function Page() {
     }, 750);
   };
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+  const applyThemeDom = (nextTheme: string) => {
     setTheme(nextTheme);
     if (nextTheme === "light") {
       document.body.classList.add("light");
@@ -149,6 +148,64 @@ export default function Page() {
       document.documentElement.classList.remove("light");
       localStorage.setItem("portfolio_theme", "dark");
     }
+  };
+
+  const toggleTheme = (e?: React.MouseEvent<HTMLButtonElement>) => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const docAny = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (typeof docAny.startViewTransition === "function" && !prefersReducedMotion) {
+      let x = window.innerWidth - 120;
+      let y = 40;
+      if (e && e.clientX > 0) {
+        x = e.clientX;
+        y = e.clientY;
+      } else if (e?.currentTarget) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = docAny.startViewTransition(() => {
+        applyThemeDom(nextTheme);
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 580,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        })
+        .catch(() => {});
+      return;
+    }
+
+    document.documentElement.classList.add("theme-transitioning");
+    applyThemeDom(nextTheme);
+    setTimeout(() => {
+      document.documentElement.classList.remove("theme-transitioning");
+    }, 550);
   };
 
   useEffect(() => {
@@ -246,15 +303,88 @@ export default function Page() {
 
         body {
           margin: 0;
-          background-color: #060e1a;
+          background-color: #061224;
           color: #f8fafc;
           font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
+        /* Video-Harmonized Dark Mode Backgrounds */
+        body:not(.light) #home {
+          background: linear-gradient(180deg, #061428 0%, #071931 70%, #061224 100%);
+        }
+
+        body:not(.light) #about {
+          background: radial-gradient(circle at 14% 22%, rgba(14, 165, 233, 0.2), transparent 46%),
+                      radial-gradient(circle at 86% 78%, rgba(16, 185, 129, 0.16), transparent 48%),
+                      linear-gradient(135deg, #061224 0%, #091e38 52%, #07232c 100%) !important;
+        }
+
+        body:not(.light) #skills {
+          background: radial-gradient(circle at 18% 16%, rgba(250, 204, 21, 0.15), transparent 45%),
+                      radial-gradient(circle at 84% 84%, rgba(14, 165, 233, 0.2), transparent 48%),
+                      linear-gradient(135deg, #151a2a 0%, #0c1d36 50%, #071f39 100%) !important;
+        }
+
+        body:not(.light) #projects {
+          background: radial-gradient(circle at 84% 18%, rgba(56, 189, 248, 0.18), transparent 46%),
+                      radial-gradient(circle at 16% 82%, rgba(52, 211, 153, 0.16), transparent 48%),
+                      linear-gradient(135deg, #061428 0%, #0a213d 48%, #07272e 100%) !important;
+        }
+
+        body:not(.light) #education {
+          background: radial-gradient(circle at 20% 24%, rgba(245, 158, 11, 0.16), transparent 46%),
+                      radial-gradient(circle at 82% 76%, rgba(14, 165, 233, 0.2), transparent 48%),
+                      linear-gradient(135deg, #181b2a 0%, #0e2038 48%, #08253e 100%) !important;
+        }
+
+        body:not(.light) #contact {
+          background: radial-gradient(circle at 50% 15%, rgba(14, 165, 233, 0.2), transparent 50%),
+                      radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.17), transparent 46%),
+                      linear-gradient(135deg, #07162b 0%, #0a233c 50%, #06272f 100%) !important;
+        }
+
+        body:not(.light) footer {
+          background: linear-gradient(180deg, #07162b 0%, #040c18 100%) !important;
+          border-top-color: rgba(56, 189, 248, 0.2) !important;
+        }
+
+        /* Silky View Transitions Circular Ripple for Theme Switch */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+          mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) {
+          z-index: 1;
+        }
+
+        ::view-transition-new(root) {
+          z-index: 9999;
+        }
+
+        html.theme-transitioning,
+        html.theme-transitioning body,
+        html.theme-transitioning nav,
+        html.theme-transitioning header,
+        html.theme-transitioning section,
+        html.theme-transitioning footer,
+        html.theme-transitioning video,
+        html.theme-transitioning .glass-card,
+        html.theme-transitioning .hero-ambient-overlay,
+        html.theme-transitioning #musicPlayerWidget {
+          transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                      color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                      border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                      filter 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+
         .glass-card {
-          background: rgba(8, 20, 38, 0.65);
+          background: rgba(8, 22, 42, 0.66);
           backdrop-filter: blur(14px);
-          border: 1px solid rgba(56, 189, 248, 0.14);
+          border: 1px solid rgba(56, 189, 248, 0.16);
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
