@@ -10,36 +10,10 @@ export default function Page() {
   const [activeSection, setActiveSection] = useState("home");
   const [theme, setTheme] = useState("dark");
 
-  // Welcome Greeting & Music States
-  const defaultPlaylist = [
-    {
-      id: "lanterns",
-      title: "Lanterns",
-      artist: "Luonvuituoi Remix · EDM Chill",
-      src: "Lanterns (Luonvuituoi Remix).mp3",
-      fallbackSrc: "lantern.mp3",
-    },
-    {
-      id: "tinh-ve",
-      title: "Tinh Vệ",
-      artist: "Douyin 2025 · Viral Hit",
-      src: "Tinh Vệ (Douyin 2025).mp3",
-      fallbackSrc: "bgm.mp3",
-    },
-  ];
-
-  const [playlist, setPlaylist] = useState(defaultPlaylist);
-  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
-  const [showPlaylistDrawer, setShowPlaylistDrawer] = useState(false);
+  // Welcome Greeting States
   const [showWelcome, setShowWelcome] = useState(true);
   const [welcomeFading, setWelcomeFading] = useState(false);
   const [welcomeProgress, setWelcomeProgress] = useState(0);
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [isMusicMuted, setIsMusicMuted] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  const currentTrack = playlist[currentTrackIndex] || playlist[0];
 
   const navItems = [
     { id: "home", label: "Trang chủ" },
@@ -50,88 +24,9 @@ export default function Page() {
     { id: "contact", label: "Liên hệ" },
   ];
 
-  const playMusic = () => {
-    if (audioRef.current) {
-      audioRef.current.volume = 0.38;
-      audioRef.current.play().then(() => {
-        setIsMusicPlaying(true);
-      }).catch((err) => {
-        console.log("Autoplay was prevented:", err);
-      });
-    }
-  };
-
-  const pauseMusic = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      setIsMusicPlaying(false);
-    }
-  };
-
-  const switchTrack = (index: number, autoPlay: boolean = true) => {
-    const idx = (index + playlist.length) % playlist.length;
-    setCurrentTrackIndex(idx);
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = playlist[idx].src;
-      audioRef.current.load();
-      if (autoPlay) {
-        audioRef.current.volume = 0.38;
-        audioRef.current.play().then(() => {
-          setIsMusicPlaying(true);
-        }).catch(() => {
-          if (playlist[idx].fallbackSrc && audioRef.current) {
-            audioRef.current.src = playlist[idx].fallbackSrc;
-            audioRef.current.load();
-            audioRef.current.play().then(() => setIsMusicPlaying(true)).catch(() => {});
-          }
-        });
-      }
-    }
-  };
-
-  const nextTrack = () => switchTrack(currentTrackIndex + 1, true);
-  const prevTrack = () => switchTrack(currentTrackIndex - 1, true);
-
-  const handleCustomFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const fileName = file.name.replace(/\.[^/.]+$/, "");
-    const newTrack = {
-      id: "custom-" + Date.now(),
-      title: fileName,
-      artist: "Tải từ máy tính cá nhân",
-      src: url,
-    };
-    setPlaylist((prev) => [newTrack, ...prev]);
-    setCurrentTrackIndex(0);
-    if (audioRef.current) {
-      audioRef.current.src = url;
-      audioRef.current.load();
-      audioRef.current.play().then(() => setIsMusicPlaying(true)).catch(() => {});
-    }
-  };
-
-  const toggleMusic = () => {
-    if (isMusicPlaying) {
-      pauseMusic();
-    } else {
-      playMusic();
-    }
-  };
-
-  const toggleMute = () => {
-    if (audioRef.current) {
-      audioRef.current.muted = !audioRef.current.muted;
-      setIsMusicMuted(audioRef.current.muted);
-    }
-  };
-
   const dismissWelcomeScreen = () => {
     if (welcomeFading) return;
     setWelcomeFading(true);
-    playMusic();
     setTimeout(() => {
       setShowWelcome(false);
     }, 750);
@@ -150,62 +45,44 @@ export default function Page() {
     }
   };
 
-  const toggleTheme = (e?: React.MouseEvent<HTMLButtonElement>) => {
+  const veilTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const toggleTheme = () => {
+    if (veilTimerRef.current) {
+      clearTimeout(veilTimerRef.current);
+      veilTimerRef.current = null;
+    }
     const nextTheme = theme === "dark" ? "light" : "dark";
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const docAny = document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
-    };
-
-    if (typeof docAny.startViewTransition === "function" && !prefersReducedMotion) {
-      let x = window.innerWidth - 120;
-      let y = 40;
-      if (e && e.clientX > 0) {
-        x = e.clientX;
-        y = e.clientY;
-      } else if (e?.currentTarget) {
-        const rect = e.currentTarget.getBoundingClientRect();
-        x = rect.left + rect.width / 2;
-        y = rect.top + rect.height / 2;
-      }
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
-
-      const transition = docAny.startViewTransition(() => {
-        applyThemeDom(nextTheme);
-      });
-
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 580,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            }
-          );
-        })
-        .catch(() => {});
+    if (prefersReducedMotion) {
+      applyThemeDom(nextTheme);
       return;
     }
 
-    document.documentElement.classList.add("theme-transitioning");
-    applyThemeDom(nextTheme);
-    setTimeout(() => {
-      document.documentElement.classList.remove("theme-transitioning");
-    }, 550);
+    let veil = document.getElementById("themeTransitionVeil");
+    if (!veil) {
+      veil = document.createElement("div");
+      veil.id = "themeTransitionVeil";
+      document.body.appendChild(veil);
+    }
+
+    veil.classList.remove("fade-out");
+    veil.style.backgroundColor =
+      nextTheme === "light" ? "rgba(224, 242, 254, 0.45)" : "rgba(6, 18, 36, 0.45)";
+    veil.style.opacity = "1";
+
+    veilTimerRef.current = setTimeout(() => {
+      veilTimerRef.current = null;
+      applyThemeDom(nextTheme);
+      requestAnimationFrame(() => {
+        veil!.classList.add("fade-out");
+        veil!.style.opacity = "0";
+      });
+    }, 75);
   };
 
   useEffect(() => {
@@ -253,20 +130,10 @@ export default function Page() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Click anywhere fallback to start Lantern song if blocked
-    const firstClickPlay = () => {
-      if (audioRef.current && audioRef.current.paused && !isMusicPlaying) {
-        playMusic();
-      }
-      document.removeEventListener("click", firstClickPlay);
-    };
-    document.addEventListener("click", firstClickPlay, { once: true });
-
     return () => {
       clearTimeout(progressTimer);
       clearTimeout(autoDismissTimer);
       window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("click", firstClickPlay);
     };
   }, []);
 
@@ -306,6 +173,31 @@ export default function Page() {
           background-color: #061224;
           color: #f8fafc;
           font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          font-weight: 500;
+        }
+
+        section {
+          contain: layout style paint;
+          content-visibility: auto;
+          contain-intrinsic-size: auto 720px;
+        }
+
+        footer {
+          contain: layout style paint;
+          content-visibility: auto;
+          contain-intrinsic-size: auto 340px;
+        }
+
+        #home .max-w-3xl {
+          border: 1px solid transparent;
+          border-radius: 1rem;
+          padding: 0.9rem 1.4rem;
+        }
+
+        #home .grayscale {
+          border: 1px solid transparent;
+          border-radius: 9999px;
+          padding: 0.75rem 1.75rem;
         }
 
         /* Video-Harmonized Dark Mode Backgrounds */
@@ -348,44 +240,28 @@ export default function Page() {
           border-top-color: rgba(56, 189, 248, 0.2) !important;
         }
 
-        /* Silky View Transitions Circular Ripple for Theme Switch */
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
-          animation: none;
-          mix-blend-mode: normal;
+        /* Zero-Jank GPU Crossfade Veil */
+        #themeTransitionVeil {
+          position: fixed;
+          inset: 0;
+          z-index: 9998;
+          pointer-events: none;
+          opacity: 0;
+          will-change: opacity;
+          transition: opacity 75ms ease-out;
         }
 
-        ::view-transition-old(root) {
-          z-index: 1;
-        }
-
-        ::view-transition-new(root) {
-          z-index: 9999;
-        }
-
-        html.theme-transitioning,
-        html.theme-transitioning body,
-        html.theme-transitioning nav,
-        html.theme-transitioning header,
-        html.theme-transitioning section,
-        html.theme-transitioning footer,
-        html.theme-transitioning video,
-        html.theme-transitioning .glass-card,
-        html.theme-transitioning .hero-ambient-overlay,
-        html.theme-transitioning #musicPlayerWidget {
-          transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                      color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                      border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                      filter 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        #themeTransitionVeil.fade-out {
+          transition: opacity 160ms ease-out;
         }
 
         .glass-card {
-          background: rgba(8, 22, 42, 0.66);
-          backdrop-filter: blur(14px);
+          background: rgba(8, 22, 42, 0.72);
+          backdrop-filter: blur(8px);
           border: 1px solid rgba(56, 189, 248, 0.16);
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 0.25s ease,
+                      box-shadow 0.25s ease;
         }
 
         .glass-card:hover {
@@ -533,20 +409,13 @@ export default function Page() {
         .stagger-4 { transition-delay: 0.32s; }
         .stagger-5 { transition-delay: 0.4s; }
 
-        /* Equalizer Wave Keyframes for Music Player */
-        @keyframes musicEq {
-          0%, 100% { height: 3px; }
-          50% { height: 14px; }
-        }
-
         /* ========================================================================
            ANTI-GLARE & HIGH-CONTRAST LIGHT MODE THEME OVERRIDES
-           (Chữ đậm rõ, sắc nét, tương phản cao chuẩn WCAG AAA, không chói mắt)
+           (Color-only overrides -> ZERO layout reflow, 60fps instant theme toggle)
            ======================================================================== */
         body.light {
-          background-color: #f1f5f9;
+          background: #e0f2fe !important;
           color: #020617;
-          font-weight: 500;
           -webkit-font-smoothing: auto;
         }
 
@@ -554,43 +423,17 @@ export default function Page() {
           color: #020617 !important;
         }
 
-        body.light .text-slate-200 {
-          color: #0f172a !important;
-          font-weight: 500;
-        }
-
+        body.light .text-slate-200,
         body.light .text-slate-300 {
           color: #0f172a !important;
-          font-weight: 500;
         }
 
         body.light .text-slate-400 {
           color: #1e293b !important;
-          font-weight: 500;
         }
 
         body.light .text-slate-500 {
           color: #334155 !important;
-          font-weight: 500;
-        }
-
-        body.light p,
-        body.light li,
-        body.light a,
-        body.light button {
-          font-weight: 500;
-        }
-
-        body.light .font-semibold {
-          font-weight: 600 !important;
-        }
-
-        body.light .font-bold {
-          font-weight: 700 !important;
-        }
-
-        body.light .font-extrabold {
-          font-weight: 800 !important;
         }
 
         /* Deep, bold accent ink colors */
@@ -601,7 +444,6 @@ export default function Page() {
         body.light .text-sky-300\/80,
         body.light .text-sky-400 {
           color: #075985 !important;
-          font-weight: 600;
         }
 
         body.light .text-amber-200,
@@ -609,32 +451,27 @@ export default function Page() {
         body.light .text-amber-300\/70,
         body.light .text-amber-400 {
           color: #78350f !important;
-          font-weight: 600;
         }
 
         body.light .text-emerald-300,
         body.light .text-emerald-300\/70,
         body.light .text-emerald-400 {
           color: #065f46 !important;
-          font-weight: 600;
         }
 
         body.light .text-blue-300,
         body.light .text-blue-400 {
           color: #1e40af !important;
-          font-weight: 600;
         }
 
         body.light .text-pink-300,
         body.light .text-pink-400 {
           color: #9d174d !important;
-          font-weight: 600;
         }
 
         body.light .text-cyan-300,
         body.light .text-cyan-400 {
           color: #155e75 !important;
-          font-weight: 600;
         }
 
         /* Hero text crisp & readable over clear anime video in Light Mode */
@@ -646,17 +483,12 @@ export default function Page() {
 
         body.light #home p {
           color: #0f172a !important;
-          font-weight: 600 !important;
           text-shadow: 0 1px 10px rgba(255, 255, 255, 0.98), 0 0 18px rgba(255, 255, 255, 0.92) !important;
         }
 
         body.light #home .max-w-3xl {
-          background: rgba(255, 255, 255, 0.72) !important;
-          backdrop-filter: blur(10px) !important;
-          -webkit-backdrop-filter: blur(10px) !important;
-          border: 1px solid rgba(255, 255, 255, 0.7) !important;
-          border-radius: 1rem !important;
-          padding: 0.9rem 1.4rem !important;
+          background: rgba(255, 255, 255, 0.78) !important;
+          border-color: rgba(255, 255, 255, 0.8) !important;
           box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08) !important;
         }
 
@@ -670,14 +502,10 @@ export default function Page() {
         }
 
         body.light .text-gradient::after {
-          display: none !important;
+          opacity: 0 !important;
         }
 
-        /* Vivid Pastel Daylight Section Backgrounds (Harmonized with Anime Sky/Sun/Foliage Video) */
-        body.light {
-          background: #e0f2fe !important;
-        }
-
+        /* Vivid Pastel Daylight Section Backgrounds */
         body.light #home {
           background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 70%, #dbeafe 100%) !important;
         }
@@ -710,7 +538,6 @@ export default function Page() {
         /* Clear, Vivid Anime Video in Light Mode */
         body.light video {
           opacity: 0.94 !important;
-          filter: brightness(1.04) contrast(1.06) saturate(1.12) !important;
         }
 
         body.light .hero-ambient-overlay {
@@ -720,11 +547,8 @@ export default function Page() {
         }
 
         body.light #home .grayscale {
-          background: rgba(255, 255, 255, 0.78) !important;
-          backdrop-filter: blur(12px) !important;
-          border: 1px solid rgba(255, 255, 255, 0.8) !important;
-          border-radius: 9999px !important;
-          padding: 0.75rem 1.75rem !important;
+          background: rgba(255, 255, 255, 0.82) !important;
+          border-color: rgba(255, 255, 255, 0.85) !important;
           opacity: 1 !important;
           filter: none !important;
           box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
@@ -732,8 +556,7 @@ export default function Page() {
 
         /* Crisp Frosted White Glass Cards */
         body.light .glass-card {
-          background: rgba(255, 255, 255, 0.88) !important;
-          backdrop-filter: blur(12px) !important;
+          background: rgba(255, 255, 255, 0.9) !important;
           border-color: rgba(148, 163, 184, 0.45) !important;
           box-shadow: 0 6px 24px -4px rgba(15, 23, 42, 0.07) !important;
         }
@@ -811,38 +634,6 @@ export default function Page() {
           background: rgba(2, 132, 199, 0.14);
           border-color: rgba(2, 132, 199, 0.45);
           box-shadow: 0 0 12px rgba(2, 132, 199, 0.16);
-        }
-
-        /* Light Mode Music Player Widget & Drawer */
-        body.light #musicPlayerWidget,
-        body.light #musicPlaylistDrawer {
-          background-color: rgba(255, 255, 255, 0.96) !important;
-          border-color: rgba(148, 163, 184, 0.5) !important;
-          box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12) !important;
-        }
-
-        body.light #musicPlayerWidget button,
-        body.light #musicPlayerWidget span,
-        body.light #musicPlaylistDrawer .text-white {
-          color: #0f172a !important;
-        }
-
-        body.light #musicPlaylistDrawer .border-white\/10 {
-          border-color: rgba(203, 213, 225, 0.8) !important;
-        }
-
-        body.light .playlist-item {
-          color: #334155 !important;
-        }
-
-        body.light .playlist-item:hover {
-          background: rgba(14, 165, 233, 0.08) !important;
-        }
-
-        body.light .playlist-item.active {
-          background: rgba(14, 165, 233, 0.15) !important;
-          color: #0284c7 !important;
-          font-weight: 700;
         }
 
         /* Airplane Intro Flyby Animation */
@@ -1040,208 +831,11 @@ export default function Page() {
             </button>
 
             <p className="mt-4 text-xs text-slate-400 font-mono">
-              Nhấn vào màn hình hoặc phím bất kỳ để vào &middot; Kèm nhạc nền
+              Nhấn vào màn hình hoặc phím bất kỳ để vào
             </p>
           </div>
         </div>
       )}
-
-      {/* Background Audio Source with onEnded auto-loop */}
-      <audio
-        ref={audioRef}
-        src={currentTrack.src}
-        onEnded={nextTrack}
-        preload="auto"
-      />
-
-      {/* ========================================================================
-          FLOATING MUSIC PLAYER WIDGET & PLAYLIST DRAWER
-          ======================================================================== */}
-      {/* Playlist Popover Drawer */}
-      {showPlaylistDrawer && (
-        <div
-          id="musicPlaylistDrawer"
-          className="fixed bottom-20 left-6 z-40 w-72 sm:w-80 rounded-2xl border border-sky-400/30 bg-[#081322]/95 p-4 backdrop-blur-2xl shadow-2xl select-none"
-        >
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <Icon icon="lucide:disc-3" className="text-sky-400 text-base animate-spin" />
-              <span className="text-xs font-bold uppercase tracking-wider text-white">Danh Sách Phát</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowPlaylistDrawer(false)}
-              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
-              title="Đóng danh sách"
-            >
-              <Icon icon="lucide:x" className="text-sm" />
-            </button>
-          </div>
-
-          {/* Scrollable Track List */}
-          <div className="space-y-1 max-h-52 overflow-y-auto pr-1">
-            {playlist.map((track, idx) => {
-              const isActive = idx === currentTrackIndex;
-              return (
-                <button
-                  key={track.id || idx}
-                  type="button"
-                  onClick={() => switchTrack(idx, true)}
-                  className={`playlist-item w-full flex items-center justify-between p-2 rounded-xl text-left transition-all text-xs cursor-pointer ${
-                    isActive
-                      ? "active bg-sky-500/20 text-sky-300 font-bold border border-sky-400/40 shadow-sm"
-                      : "text-slate-300 hover:bg-white/5 border border-transparent"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] ${
-                        isActive ? "bg-sky-500 text-slate-950 font-bold" : "bg-slate-800 text-slate-400"
-                      }`}
-                    >
-                      {isActive && isMusicPlaying ? "▶" : idx + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate font-semibold text-white">{track.title}</div>
-                      <div className="truncate text-[10px] text-slate-400 font-mono">{track.artist || "Nhạc nền"}</div>
-                    </div>
-                  </div>
-                  {isActive && <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Custom File Upload */}
-          <div className="pt-3 mt-3 border-t border-white/10">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500/15 border border-sky-400/30 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 hover:border-sky-400/50 hover:text-white transition-all cursor-pointer"
-            >
-              <Icon icon="lucide:folder-audio" className="text-sm" />
-              <span>Chọn bài hát từ máy (.mp3)...</span>
-            </button>
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={handleCustomFileUpload}
-              accept="audio/*"
-              className="hidden"
-            />
-            <p className="mt-1.5 text-[10px] text-center text-slate-400 font-mono">
-              Đổi bài hát nhanh hoặc sửa trong js/data.js
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Floating Music Island Pill */}
-      <div
-        id="musicPlayerWidget"
-        className="fixed bottom-6 left-6 z-40 flex items-center gap-1 sm:gap-1.5 rounded-full border border-sky-400/30 bg-[#081322]/90 px-3 py-2 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-sky-400/60 hover:scale-105 select-none"
-      >
-        {/* Prev Track Button */}
-        <button
-          type="button"
-          onClick={prevTrack}
-          className="text-slate-400 hover:text-sky-300 transition-colors p-1.5 rounded-full hover:bg-white/10 cursor-pointer"
-          title="Bài trước (Previous)"
-        >
-          <Icon icon="lucide:skip-back" className="text-sm" />
-        </button>
-
-        {/* Play/Pause Toggle with Disc & Song Info */}
-        <button
-          type="button"
-          onClick={toggleMusic}
-          className="flex items-center gap-2 text-xs text-white focus:outline-none cursor-pointer"
-          title={isMusicPlaying ? "Tạm dừng" : "Phát nhạc"}
-        >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-500/20 text-sky-400 transition-transform">
-            <Icon
-              icon="lucide:disc"
-              className={`text-lg ${isMusicPlaying ? "animate-[spin_4s_linear_infinite]" : ""}`}
-            />
-          </div>
-          <div className="flex flex-col text-left max-w-[110px] sm:max-w-[150px]">
-            <span className="font-bold text-xs text-white truncate flex items-center gap-1">
-              <span>{currentTrack.title}</span>
-              {isMusicPlaying && (
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              )}
-            </span>
-            <span className="text-[10px] text-sky-300/80 truncate font-mono">
-              {currentTrack.artist || "Nhạc nền Profile"}
-            </span>
-          </div>
-          {/* Equalizer Visualizer Bars */}
-          <div className="hidden sm:flex items-end gap-0.5 h-3.5 ml-1">
-            <span
-              className="w-0.5 bg-sky-400 rounded-full"
-              style={{
-                height: isMusicPlaying ? "12px" : "3px",
-                animation: isMusicPlaying ? "musicEq 0.8s ease-in-out infinite" : "none",
-              }}
-            />
-            <span
-              className="w-0.5 bg-teal-400 rounded-full"
-              style={{
-                height: isMusicPlaying ? "14px" : "3px",
-                animation: isMusicPlaying ? "musicEq 1.1s ease-in-out infinite 0.2s" : "none",
-              }}
-            />
-            <span
-              className="w-0.5 bg-amber-400 rounded-full"
-              style={{
-                height: isMusicPlaying ? "10px" : "3px",
-                animation: isMusicPlaying ? "musicEq 0.7s ease-in-out infinite 0.4s" : "none",
-              }}
-            />
-            <span
-              className="w-0.5 bg-sky-300 rounded-full"
-              style={{
-                height: isMusicPlaying ? "13px" : "3px",
-                animation: isMusicPlaying ? "musicEq 1.0s ease-in-out infinite 0.1s" : "none",
-              }}
-            />
-          </div>
-        </button>
-
-        {/* Next Track Button */}
-        <button
-          type="button"
-          onClick={nextTrack}
-          className="text-slate-400 hover:text-sky-300 transition-colors p-1.5 rounded-full hover:bg-white/10 cursor-pointer"
-          title="Bài tiếp theo (Next)"
-        >
-          <Icon icon="lucide:skip-forward" className="text-sm" />
-        </button>
-
-        {/* Playlist Drawer Toggle Button */}
-        <button
-          type="button"
-          onClick={() => setShowPlaylistDrawer((prev) => !prev)}
-          className="text-slate-400 hover:text-amber-300 transition-colors p-1.5 rounded-full hover:bg-white/10 relative cursor-pointer"
-          title="Danh sách bài hát"
-        >
-          <Icon icon="lucide:list-music" className="text-base" />
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-sky-500 text-[8px] font-bold text-slate-950">
-            {playlist.length}
-          </span>
-        </button>
-
-        {/* Volume / Mute Button */}
-        <button
-          type="button"
-          onClick={toggleMute}
-          className="text-slate-400 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10 cursor-pointer"
-          title={isMusicMuted ? "Bật âm thanh" : "Tắt âm thanh"}
-        >
-          <Icon icon={isMusicMuted ? "lucide:volume-x" : "lucide:volume-2"} className="text-base" />
-        </button>
-      </div>
-
 
       {/* Navigation */}
       <nav

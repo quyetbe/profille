@@ -439,28 +439,5 @@ const PORTFOLIO_DATA = {
       subtitle: "Kiểm thử & Tối ưu",
       desc: "Viết test cases tự động, đối chiếu độ chính xác thuật toán, tối ưu truy vấn CSDL và tách luồng bất đồng bộ chống giật lag."
     }
-  ],
-
-  // Cấu hình danh sách nhạc nền dự án (Dễ dàng thay đổi hoặc thêm bài hát mới)
-  music: {
-    defaultTrackIndex: 0,
-    autoplayOnEnter: true,
-    volume: 0.38,
-    playlist: [
-      {
-        id: "lanterns",
-        title: "Lanterns",
-        artist: "Luonvuituoi Remix · EDM Chill",
-        src: "Lanterns (Luonvuituoi Remix).mp3",
-        fallbackSrc: "lantern.mp3"
-      },
-      {
-        id: "tinh-ve",
-        title: "Tinh Vệ",
-        artist: "Douyin 2025 · Viral Hit",
-        src: "Tinh Vệ (Douyin 2025).mp3",
-        fallbackSrc: "bgm.mp3"
-      }
-    ]
-  }
+  ]
 };
