@@ -410,36 +410,131 @@ export default function Page() {
         }
 
         /* ========================================================================
-           ANTI-GLARE LIGHT MODE THEME OVERRIDES (Khắc phục chói khi bật sáng)
+           ANTI-GLARE & HIGH-CONTRAST LIGHT MODE THEME OVERRIDES
+           (Chữ đậm rõ, sắc nét, tương phản cao chuẩn WCAG AAA, không chói mắt)
            ======================================================================== */
         body.light {
-          background-color: #f1f4f8;
-          color: #1e293b;
+          background-color: #f1f5f9;
+          color: #020617;
+          font-weight: 500;
+          -webkit-font-smoothing: auto;
         }
 
         body.light .text-white {
-          color: #1e293b !important;
+          color: #020617 !important;
         }
 
         body.light .text-slate-200 {
-          color: #334155 !important;
+          color: #0f172a !important;
+          font-weight: 500;
         }
 
         body.light .text-slate-300 {
-          color: #475569 !important;
+          color: #0f172a !important;
+          font-weight: 500;
         }
 
         body.light .text-slate-400 {
-          color: #64748b !important;
+          color: #1e293b !important;
+          font-weight: 500;
         }
 
         body.light .text-slate-500 {
-          color: #94a3b8 !important;
+          color: #334155 !important;
+          font-weight: 500;
+        }
+
+        body.light p,
+        body.light li,
+        body.light a,
+        body.light button {
+          font-weight: 500;
+        }
+
+        body.light .font-semibold {
+          font-weight: 600 !important;
+        }
+
+        body.light .font-bold {
+          font-weight: 700 !important;
+        }
+
+        body.light .font-extrabold {
+          font-weight: 800 !important;
+        }
+
+        /* Deep, bold accent ink colors */
+        body.light .text-sky-200,
+        body.light .text-sky-200\/80,
+        body.light .text-sky-300,
+        body.light .text-sky-300\/70,
+        body.light .text-sky-300\/80,
+        body.light .text-sky-400 {
+          color: #075985 !important;
+          font-weight: 600;
+        }
+
+        body.light .text-amber-200,
+        body.light .text-amber-300,
+        body.light .text-amber-300\/70,
+        body.light .text-amber-400 {
+          color: #78350f !important;
+          font-weight: 600;
+        }
+
+        body.light .text-emerald-300,
+        body.light .text-emerald-300\/70,
+        body.light .text-emerald-400 {
+          color: #065f46 !important;
+          font-weight: 600;
+        }
+
+        body.light .text-blue-300,
+        body.light .text-blue-400 {
+          color: #1e40af !important;
+          font-weight: 600;
+        }
+
+        body.light .text-pink-300,
+        body.light .text-pink-400 {
+          color: #9d174d !important;
+          font-weight: 600;
+        }
+
+        body.light .text-cyan-300,
+        body.light .text-cyan-400 {
+          color: #155e75 !important;
+          font-weight: 600;
+        }
+
+        /* Remove dark drop-shadows & make Hero text bold and razor-sharp */
+        body.light #home h1 {
+          color: #020617 !important;
+          filter: none !important;
+          text-shadow: 0 2px 16px rgba(255, 255, 255, 0.92) !important;
+        }
+
+        body.light #home p {
+          color: #0f172a !important;
+          font-weight: 600 !important;
+          text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95) !important;
+        }
+
+        body.light .text-gradient {
+          background: linear-gradient(to right, #075985 0%, #065f46 50%, #78350f 100%) !important;
+          -webkit-background-clip: text !important;
+          -webkit-text-fill-color: transparent !important;
+          background-clip: text !important;
+          text-shadow: none !important;
+        }
+
+        body.light .text-gradient::after {
+          display: none !important;
         }
 
         /* Soft Warm Section Backgrounds - Zero Harsh Pure White Glare */
         body.light #home {
-          background-color: #f1f4f8;
+          background-color: #f1f5f9;
         }
 
         body.light #about,
@@ -450,7 +545,7 @@ export default function Page() {
 
         body.light #skills,
         body.light #education {
-          background-color: #eef2f6 !important;
+          background-color: #edf2f7 !important;
         }
 
         body.light footer {
@@ -458,39 +553,44 @@ export default function Page() {
           border-top-color: #cbd5e1 !important;
         }
 
-        /* Softened Dawn Video Overlay (Anti-Glare) */
+        /* Softened Dawn Video Overlay (Anti-Glare & Crisp Hero Readability) */
         body.light video {
-          opacity: 0.72 !important;
-          filter: brightness(0.85) contrast(0.92) saturate(0.88) !important;
+          opacity: 0.42 !important;
+          filter: brightness(1.02) contrast(0.9) saturate(0.85) !important;
         }
 
-        /* Softer Glass Cards with Muted Diffusion */
+        /* Crisp Glass Cards */
         body.light .glass-card {
-          background: rgba(255, 255, 255, 0.75) !important;
-          border-color: rgba(203, 213, 225, 0.75) !important;
-          box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04) !important;
+          background: rgba(255, 255, 255, 0.9) !important;
+          border-color: rgba(148, 163, 184, 0.45) !important;
+          box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
         }
 
         body.light .glass-card:hover {
-          border-color: rgba(14, 165, 233, 0.45) !important;
-          box-shadow: 0 10px 25px -4px rgba(14, 165, 233, 0.12) !important;
+          border-color: rgba(2, 132, 199, 0.55) !important;
+          box-shadow: 0 12px 28px -4px rgba(2, 132, 199, 0.14) !important;
         }
 
         body.light .bg-\[\#0a182e\]\/80,
         body.light .bg-\[\#0a182e\] {
-          background-color: #f8fafc !important;
+          background-color: #ffffff !important;
         }
 
         body.light .bg-\[\#0b1b30\],
         body.light .bg-\[\#0b1b30\]\/80,
         body.light .bg-\[\#0b1b30\]\/90 {
-          background-color: #eef2f6 !important;
-          border-color: rgba(203, 213, 225, 0.7) !important;
-          color: #334155 !important;
+          background-color: #f1f5f9 !important;
+          border-color: rgba(148, 163, 184, 0.4) !important;
+          color: #1e293b !important;
         }
 
         body.light .bg-\[\#09172c\] {
-          background-color: #f8fafc !important;
+          background-color: #ffffff !important;
+        }
+
+        body.light .bg-slate-800 {
+          background-color: #e2e8f0 !important;
+          color: #0f172a !important;
         }
 
         body.light .border-sky-950\/60,
@@ -503,14 +603,14 @@ export default function Page() {
         }
 
         body.light .bg-white\/5 {
-          background-color: #eef2f6 !important;
+          background-color: #e2e8f0 !important;
           border-color: #cbd5e1 !important;
-          color: #334155 !important;
+          color: #0f172a !important;
         }
 
         body.light .bg-white\/10 {
-          background-color: #e2e8f0 !important;
-          color: #1e293b !important;
+          background-color: #cbd5e1 !important;
+          color: #0f172a !important;
         }
 
         body.light .border-white\/10 {
@@ -519,39 +619,40 @@ export default function Page() {
 
         /* Light Mode Floating Navbar */
         body.light .bg-\[\#081426\]\/75 {
-          background-color: rgba(241, 244, 248, 0.88) !important;
-          border-color: rgba(203, 213, 225, 0.85) !important;
-          box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05) !important;
+          background-color: rgba(255, 255, 255, 0.92) !important;
+          border-color: rgba(148, 163, 184, 0.45) !important;
+          box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06) !important;
         }
 
         body.light .nav-link {
-          color: #475569;
+          color: #334155;
+          font-weight: 600;
         }
 
         body.light .nav-link:hover {
           color: #0f172a;
-          background: rgba(0, 0, 0, 0.04);
+          background: rgba(15, 23, 42, 0.06);
         }
 
         body.light .nav-link.active {
-          color: #0284c7;
-          background: rgba(14, 165, 233, 0.12);
-          border-color: rgba(56, 189, 248, 0.5);
-          box-shadow: 0 0 14px rgba(14, 165, 233, 0.18);
+          color: #0369a1;
+          background: rgba(2, 132, 199, 0.14);
+          border-color: rgba(2, 132, 199, 0.45);
+          box-shadow: 0 0 12px rgba(2, 132, 199, 0.16);
         }
 
         /* Light Mode Music Player Widget & Drawer */
         body.light #musicPlayerWidget,
         body.light #musicPlaylistDrawer {
-          background-color: rgba(248, 250, 252, 0.95) !important;
-          border-color: rgba(203, 213, 225, 0.85) !important;
-          box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1) !important;
+          background-color: rgba(255, 255, 255, 0.96) !important;
+          border-color: rgba(148, 163, 184, 0.5) !important;
+          box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12) !important;
         }
 
         body.light #musicPlayerWidget button,
         body.light #musicPlayerWidget span,
         body.light #musicPlaylistDrawer .text-white {
-          color: #1e293b !important;
+          color: #0f172a !important;
         }
 
         body.light #musicPlaylistDrawer .border-white\/10 {
