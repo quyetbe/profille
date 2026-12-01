@@ -507,63 +507,105 @@ export default function Page() {
           font-weight: 600;
         }
 
-        /* Remove dark drop-shadows & make Hero text bold and razor-sharp */
+        /* Hero text crisp & readable over clear anime video in Light Mode */
         body.light #home h1 {
           color: #020617 !important;
-          filter: none !important;
-          text-shadow: 0 2px 16px rgba(255, 255, 255, 0.92) !important;
+          filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.95)) !important;
+          text-shadow: 0 2px 14px rgba(255, 255, 255, 0.98), 0 0 26px rgba(255, 255, 255, 0.9) !important;
         }
 
         body.light #home p {
           color: #0f172a !important;
           font-weight: 600 !important;
-          text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95) !important;
+          text-shadow: 0 1px 10px rgba(255, 255, 255, 0.98), 0 0 18px rgba(255, 255, 255, 0.92) !important;
+        }
+
+        body.light #home .max-w-3xl {
+          background: rgba(255, 255, 255, 0.72) !important;
+          backdrop-filter: blur(10px) !important;
+          -webkit-backdrop-filter: blur(10px) !important;
+          border: 1px solid rgba(255, 255, 255, 0.7) !important;
+          border-radius: 1rem !important;
+          padding: 0.9rem 1.4rem !important;
+          box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08) !important;
         }
 
         body.light .text-gradient {
-          background: linear-gradient(to right, #075985 0%, #065f46 50%, #78350f 100%) !important;
+          background: linear-gradient(to right, #0369a1 0%, #047857 50%, #92400e 100%) !important;
           -webkit-background-clip: text !important;
           -webkit-text-fill-color: transparent !important;
           background-clip: text !important;
           text-shadow: none !important;
+          filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.95)) !important;
         }
 
         body.light .text-gradient::after {
           display: none !important;
         }
 
-        /* Soft Warm Section Backgrounds - Zero Harsh Pure White Glare */
+        /* Vivid Pastel Daylight Section Backgrounds (Harmonized with Anime Sky/Sun/Foliage Video) */
+        body.light {
+          background: #e0f2fe !important;
+        }
+
         body.light #home {
-          background-color: #f1f5f9;
+          background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 70%, #dbeafe 100%) !important;
         }
 
-        body.light #about,
-        body.light #projects,
-        body.light #contact {
-          background-color: #f8fafc !important;
+        body.light #about {
+          background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 48%, #dcfce7 100%) !important;
         }
 
-        body.light #skills,
+        body.light #skills {
+          background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 42%, #dbeafe 100%) !important;
+        }
+
+        body.light #projects {
+          background: linear-gradient(135deg, #dbeafe 0%, #f0f9ff 50%, #d1fae5 100%) !important;
+        }
+
         body.light #education {
-          background-color: #edf2f7 !important;
+          background: linear-gradient(135deg, #ffedd5 0%, #fef9c3 46%, #e0f2fe 100%) !important;
+        }
+
+        body.light #contact {
+          background: linear-gradient(135deg, #e0f2fe 0%, #ecfeff 48%, #dcfce7 100%) !important;
         }
 
         body.light footer {
-          background-color: #e2e8f0 !important;
-          border-top-color: #cbd5e1 !important;
+          background: linear-gradient(180deg, #cfe8fb 0%, #dbeafe 100%) !important;
+          border-top-color: #93c5fd !important;
         }
 
-        /* Softened Dawn Video Overlay (Anti-Glare & Crisp Hero Readability) */
+        /* Clear, Vivid Anime Video in Light Mode */
         body.light video {
-          opacity: 0.42 !important;
-          filter: brightness(1.02) contrast(0.9) saturate(0.85) !important;
+          opacity: 0.94 !important;
+          filter: brightness(1.04) contrast(1.06) saturate(1.12) !important;
         }
 
-        /* Crisp Glass Cards */
+        body.light .hero-ambient-overlay {
+          background: radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.12), transparent 45%),
+                      radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.1), transparent 50%),
+                      linear-gradient(180deg, rgba(224, 242, 254, 0.08) 0%, rgba(224, 242, 254, 0.18) 58%, rgba(224, 242, 254, 0.78) 86%, #e0f2fe 100%) !important;
+        }
+
+        body.light #home .grayscale {
+          background: rgba(255, 255, 255, 0.78) !important;
+          backdrop-filter: blur(12px) !important;
+          border: 1px solid rgba(255, 255, 255, 0.8) !important;
+          border-radius: 9999px !important;
+          padding: 0.75rem 1.75rem !important;
+          opacity: 1 !important;
+          filter: none !important;
+          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        /* Crisp Frosted White Glass Cards */
         body.light .glass-card {
-          background: rgba(255, 255, 255, 0.9) !important;
+          background: rgba(255, 255, 255, 0.88) !important;
+          backdrop-filter: blur(12px) !important;
           border-color: rgba(148, 163, 184, 0.45) !important;
-          box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
+          box-shadow: 0 6px 24px -4px rgba(15, 23, 42, 0.07) !important;
         }
 
         body.light .glass-card:hover {
@@ -1206,7 +1248,7 @@ export default function Page() {
           <source src="/video.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_80%_25%,rgba(250,204,21,0.16),transparent_42%),radial-gradient(circle_at_25%_25%,rgba(14,165,233,0.18),transparent_48%),linear-gradient(180deg,rgba(6,14,26,0.1)_0%,rgba(6,14,26,0.32)_45%,rgba(6,14,26,0.85)_82%,#060e1a_100%)] pointer-events-none" />
+        <div className="hero-ambient-overlay absolute inset-0 z-10 bg-[radial-gradient(circle_at_80%_25%,rgba(250,204,21,0.16),transparent_42%),radial-gradient(circle_at_25%_25%,rgba(14,165,233,0.18),transparent_48%),linear-gradient(180deg,rgba(6,14,26,0.1)_0%,rgba(6,14,26,0.32)_45%,rgba(6,14,26,0.85)_82%,#060e1a_100%)] pointer-events-none" />
         <div className="absolute left-1/4 top-1/3 h-96 w-96 z-10 rounded-full bg-sky-500/15 blur-[140px] pointer-events-none" />
         <div className="absolute right-1/4 top-1/4 h-96 w-96 z-10 rounded-full bg-amber-400/15 blur-[130px] pointer-events-none" />
 
