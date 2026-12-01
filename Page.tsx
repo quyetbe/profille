@@ -1013,10 +1013,10 @@ export default function Page() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <a
-              href="#contact"
+              href="mailto:quyetnm.it@gmail.com"
               className="hidden text-xs font-medium text-slate-400 transition-colors hover:text-sky-300 xl:block font-mono"
             >
-              manhquyet.vtby@email.com
+              quyetnm.it@gmail.com
             </a>
 
             {/* Light / Dark Mode Toggle Button */}
@@ -1028,6 +1028,16 @@ export default function Page() {
             >
               <Icon icon={theme === "light" ? "lucide:moon" : "lucide:sun"} className="text-xl" />
             </button>
+
+            <a
+              href="CVNguyenManhQuyet.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-4 py-2 text-xs font-semibold text-amber-300 transition-all duration-300 hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
+            >
+              <Icon icon="lucide:file-text" className="text-sm" />
+              <span>CV PDF</span>
+            </a>
 
             <a
               href="#contact"
@@ -1117,7 +1127,7 @@ export default function Page() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400" />
               </span>
-              Software Developer · Available for Projects
+              Thực tập sinh Lập trình Phần mềm · Backend / Full-stack / Python
             </div>
           </div>
 
@@ -1128,7 +1138,7 @@ export default function Page() {
             </span>
           </h1>
           <p className="mb-10 max-w-3xl text-base font-light leading-relaxed text-slate-200 md:text-xl [text-shadow:0_0_12px_rgba(0,0,0,0.95)]">
-            Sinh viên Kỹ thuật Phần mềm (ĐH Công nghệ Đông Á) với định hướng phát triển ứng dụng Desktop, Web và các giải pháp tích hợp AI. Kinh nghiệm xây dựng sản phẩm cá nhân với Python, C++, PHP, JavaScript và CSDL chuẩn 3NF.
+            Sinh viên Công nghệ Thông tin — Kỹ thuật Phần mềm (Đại học Công nghệ Đông Á). Vận dụng Node.js, Java, Python, PHP và CSDL chuẩn 3NF vào các sản phẩm Web, Desktop và AI / Thị giác máy tính thực tế.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -1143,10 +1153,22 @@ export default function Page() {
               />
             </a>
             <a
-              href="#contact"
-              className="glass-card inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-medium text-white transition-all duration-300 hover:bg-white/10 hover:border-sky-400/40"
+              href="CVNguyenManhQuyet.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-card inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold text-amber-300 border border-amber-400/35 transition-all duration-300 hover:bg-amber-400 hover:text-slate-950"
             >
-              Liên hệ với tôi
+              <Icon icon="lucide:file-down" className="text-lg" />
+              <span>Xem CV (PDF)</span>
+            </a>
+            <a
+              href="https://github.com/quyetbe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-card inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium text-white transition-all duration-300 hover:bg-white/10 hover:border-sky-400/40"
+            >
+              <Icon icon="lucide:github" className="text-lg" />
+              <span>GitHub</span>
             </a>
           </div>
         </div>
@@ -1154,32 +1176,32 @@ export default function Page() {
         {/* Tech Badges Strip */}
         <div className="relative z-20 mt-16 flex w-full flex-col items-center px-4 pt-12">
           <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-sky-200/80 drop-shadow-md">
-            Nền tảng công nghệ & Công cụ chính
+            Nền tảng công nghệ &amp; Công cụ thực chiến
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-slate-300 opacity-80 grayscale transition-all duration-500 md:gap-12 hover:grayscale-0 hover:opacity-100">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-slate-300 opacity-85 grayscale transition-all duration-500 md:gap-10 hover:grayscale-0 hover:opacity-100">
+            <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
+              <Icon icon="logos:nodejs-icon" />
+              Node.js / Express
+            </span>
             <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
               <Icon icon="logos:python" />
-              Python (PyQt6)
+              Python / FastAPI / PyQt6
             </span>
             <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
-              <Icon icon="logos:c-plusplus" />
-              C++ & OpenGL
+              <Icon icon="logos:java" />
+              Java / Swing / Spring
             </span>
             <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
-              <Icon icon="logos:php" />
-              PHP & MySQL
-            </span>
-            <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
-              <Icon icon="logos:sqlite" />
-              SQLite
+              <Icon icon="logos:mysql-icon" />
+              MySQL / SQLite 3NF
             </span>
             <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
               <Icon icon="logos:google-gemini" />
-              Gemini AI
+              Gemini AI &amp; OpenCV
             </span>
             <span className="flex items-center gap-2 text-base font-bold transition-colors hover:text-sky-300">
               <Icon icon="logos:git-icon" />
-              Git
+              Git / GitHub
             </span>
           </div>
         </div>
@@ -1190,22 +1212,22 @@ export default function Page() {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-20 text-center reveal-on-scroll">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs font-mono font-semibold text-sky-400 uppercase tracking-wider mb-4">
-              Năng lực cốt lõi
+              Về tôi &amp; Mục tiêu nghề nghiệp
             </div>
-            <h2 className="mb-6 text-3xl font-bold md:text-5xl text-white">Năng lực cốt lõi</h2>
-            <p className="mx-auto max-w-2xl text-base text-slate-300">
-              Tôi tập trung vào tư duy lập trình bài bản, thiết kế hệ thống vững chắc và khả năng hiện thực hóa sản phẩm thực tế.
+            <h2 className="mb-6 text-3xl font-bold md:text-5xl text-white">Xây dựng phần mềm thực chiến</h2>
+            <p className="mx-auto max-w-3xl text-base text-slate-300">
+              Tôi là <strong>Nguyễn Mạnh Quyết</strong> (Hoài Đức, Hà Nội), sinh viên Công nghệ Thông tin — Kỹ thuật Phần mềm tại <strong>Trường Đại học Công nghệ Đông Á</strong> (2023 – 2028). Định hướng phát triển thành Lập trình viên Full-stack vững chuyên môn trong 2–3 năm tới.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <div className="glass-card group rounded-2xl p-8 transition-colors hover:border-sky-400/40 reveal-on-scroll stagger-1">
               <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/15 border border-sky-400/25 shadow-lg shadow-sky-500/20 transition-transform group-hover:scale-110">
-                <Icon icon="lucide:cpu" className="text-2xl text-sky-400" />
+                <Icon icon="lucide:server" className="text-2xl text-sky-400" />
               </div>
-              <h3 className="mb-3 text-xl font-semibold text-white">01 — Problem Solving</h3>
+              <h3 className="mb-3 text-xl font-semibold text-white">01 — Backend &amp; CSDL 3NF</h3>
               <p className="leading-relaxed text-slate-300 text-sm">
-                Tập trung phân tích vấn đề và xây dựng giải pháp có cấu trúc, chuẩn hóa database 3NF và tối ưu thuật toán xử lý dữ liệu.
+                Thiết kế kiến trúc MVC / 5 tầng, phân quyền RBAC, bảo mật Bcrypt/SHA-256/Helmet, chuẩn hóa CSDL 3NF (MySQL, SQLite, PostgreSQL) và tối ưu truy vấn.
               </p>
             </div>
 
@@ -1214,9 +1236,9 @@ export default function Page() {
               <div className="relative z-10 mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/15 border border-amber-400/25 shadow-lg shadow-amber-400/20 transition-transform group-hover:scale-110">
                 <Icon icon="lucide:layers" className="text-2xl text-amber-400" />
               </div>
-              <h3 className="relative z-10 mb-3 text-xl font-semibold text-white">02 — Full-stack & Desktop</h3>
+              <h3 className="relative z-10 mb-3 text-xl font-semibold text-white">02 — Full-stack &amp; Desktop</h3>
               <p className="relative z-10 leading-relaxed text-slate-300 text-sm">
-                Xây dựng ứng dụng Desktop hiệu năng cao bằng PyQt6/Python và hệ thống Web PHP/MySQL có xác thực phân quyền đa cấp (RBAC).
+                Phát triển Web với Node.js (Express 5), FastAPI, PHP, RESTful API, Bootstrap 5 / Tailwind CSS cùng ứng dụng Desktop bằng Java Swing, PyQt6 và Tkinter.
               </p>
             </div>
 
@@ -1224,147 +1246,133 @@ export default function Page() {
               <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-400/25 shadow-lg shadow-emerald-500/20 transition-transform group-hover:scale-110">
                 <Icon icon="lucide:sparkles" className="text-2xl text-emerald-400" />
               </div>
-              <h3 className="mb-3 text-xl font-semibold text-white">03 — AI & 3D Graphics</h3>
+              <h3 className="mb-3 text-xl font-semibold text-white">03 — AI &amp; Thị giác máy tính</h3>
               <p className="leading-relaxed text-slate-300 text-sm">
-                Tích hợp Generative AI (Gemini API streaming) vào ứng dụng quản lý và lập trình đồ họa không gian 3D thời gian thực với C++ OpenGL.
+                Tự cài đặt thuật toán Xử lý ảnh &amp; ML bằng NumPy (lọc ảnh, Sobel, Multinomial Naïve Bayes), tích hợp OpenCV, YOLOv8 và Google Gemini API streaming.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Tech Stack & Engineering Skills */}
+      {/* Tech Stack & Engineering Skills (4 nhóm đồng bộ CV) */}
       <section id="skills" className="relative bg-[#081322] px-6 py-24 border-t border-sky-950/60">
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-14 text-center reveal-on-scroll">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs font-mono font-semibold text-sky-400 uppercase tracking-wider mb-3">
               Công nghệ thực chiến
             </div>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl text-white">Tech Stack & Engineering Skills</h2>
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl text-white">Tech Stack &amp; Engineering Skills</h2>
             <p className="text-slate-300 max-w-xl mx-auto text-sm">
-              Các ngôn ngữ, thư viện và công cụ được áp dụng thực tế qua các đồ án và dự án cá nhân.
+              Hệ thống ngôn ngữ, framework, AI/Thị giác máy tính và công cụ được áp dụng trực tiếp vào các đồ án và dự án cá nhân.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {/* Languages */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="glass-card rounded-2xl p-6 reveal-on-scroll stagger-1">
               <div className="flex items-center gap-2 mb-4 text-white font-semibold">
                 <Icon icon="lucide:code-2" className="text-sky-400 text-lg" />
-                <span>Languages</span>
+                <span>Ngôn ngữ lập trình</span>
               </div>
               <div className="space-y-3 font-mono text-xs text-slate-300">
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">Python</div>
-                  <div className="text-[11px] text-slate-400">Desktop PyQt6, AI APIs</div>
-                </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">C / C++</div>
-                  <div className="text-[11px] text-slate-400">OpenGL 3D, Algorithms</div>
-                </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">PHP</div>
-                  <div className="text-[11px] text-slate-400">MVC, Auth, RBAC</div>
-                </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
                   <div className="font-bold text-white">Java</div>
-                  <div className="text-[11px] text-slate-400">OOP Foundation, DSA</div>
+                  <div className="text-[11px] text-slate-400">OOP, Java Swing, Spring / Jakarta EE</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">JavaScript</div>
-                  <div className="text-[11px] text-slate-400">DOM, Async, Web APIs</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">Python</div>
+                  <div className="text-[11px] text-slate-400">FastAPI, PyQt6, NumPy, AI/CV</div>
+                </div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">JavaScript (Node.js)</div>
+                  <div className="text-[11px] text-slate-400">Express.js, AJAX, Async/Await</div>
+                </div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">C / C++ / C#</div>
+                  <div className="text-[11px] text-slate-400">OpenGL 3D, DSA &amp; .NET</div>
+                </div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">PHP &amp; SQL</div>
+                  <div className="text-[11px] text-slate-400">MVC Web, Queries &amp; 3NF</div>
                 </div>
               </div>
             </div>
 
-            {/* Frameworks */}
             <div className="glass-card rounded-2xl p-6 reveal-on-scroll stagger-2">
               <div className="flex items-center gap-2 mb-4 text-white font-semibold">
-                <Icon icon="lucide:box" className="text-amber-400 text-lg" />
-                <span>Frameworks</span>
+                <Icon icon="lucide:globe" className="text-amber-400 text-lg" />
+                <span>Web &amp; Backend</span>
               </div>
               <div className="space-y-3 font-mono text-xs text-slate-300">
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
-                  <div className="font-bold text-white">PyQt6</div>
-                  <div className="text-[11px] text-slate-400">Multi-threaded GUI</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">Express.js (Node.js)</div>
+                  <div className="text-[11px] text-slate-400">MVC, RBAC, Bcrypt, Helmet</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
-                  <div className="font-bold text-white">OpenGL / GLUT</div>
-                  <div className="text-[11px] text-slate-400">3D Pipeline, Shaders</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">FastAPI &amp; Uvicorn</div>
+                  <div className="text-[11px] text-slate-400">Python Web API &amp; Real-time Demo</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
-                  <div className="font-bold text-white">.NET / C#</div>
-                  <div className="text-[11px] text-slate-400">Enterprise Apps</div>
-                </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
                   <div className="font-bold text-white">RESTful API</div>
-                  <div className="text-[11px] text-slate-400">Endpoints & Payloads</div>
+                  <div className="text-[11px] text-slate-400">Endpoints, JSON &amp; AJAX</div>
+                </div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">EJS / Bootstrap 5 / Tailwind</div>
+                  <div className="text-[11px] text-slate-400">Responsive UI &amp; Chart.js</div>
+                </div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">Spring Boot / Jakarta EE</div>
+                  <div className="text-[11px] text-slate-400">Java Enterprise Backend</div>
                 </div>
               </div>
             </div>
 
-            {/* Databases */}
             <div className="glass-card rounded-2xl p-6 reveal-on-scroll stagger-3">
               <div className="flex items-center gap-2 mb-4 text-white font-semibold">
-                <Icon icon="lucide:database" className="text-emerald-400 text-lg" />
-                <span>Databases</span>
+                <Icon icon="lucide:sparkles" className="text-emerald-400 text-lg" />
+                <span>Desktop &amp; AI / CV</span>
               </div>
               <div className="space-y-3 font-mono text-xs text-slate-300">
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-emerald-400/40 transition-colors">
-                  <div className="font-bold text-white">SQLite</div>
-                  <div className="text-[11px] text-slate-400">&lt;1s for 5,000+ records</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">PyQt6 / Java Swing / Tkinter</div>
+                  <div className="text-[11px] text-slate-400">Multi-threaded &amp; 5-Layer GUI</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-emerald-400/40 transition-colors">
-                  <div className="font-bold text-white">MySQL</div>
-                  <div className="text-[11px] text-slate-400">3NF Schema, Indexing</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">NumPy &amp; Matplotlib</div>
+                  <div className="text-[11px] text-slate-400">Spatial Filters, Sobel, Naïve Bayes</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-emerald-400/40 transition-colors">
-                  <div className="font-bold text-white">PostgreSQL</div>
-                  <div className="text-[11px] text-slate-400">Relational Powerhouse</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">OpenCV &amp; YOLOv8</div>
+                  <div className="text-[11px] text-slate-400">Computer Vision &amp; Object Detection</div>
+                </div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">Google Gemini API</div>
+                  <div className="text-[11px] text-slate-400">GenAI Streaming &amp; AI Agents</div>
                 </div>
               </div>
             </div>
 
-            {/* AI & Tools */}
             <div className="glass-card rounded-2xl p-6 reveal-on-scroll stagger-4">
               <div className="flex items-center gap-2 mb-4 text-white font-semibold">
-                <Icon icon="lucide:wrench" className="text-amber-400 text-lg" />
-                <span>Tools & AI</span>
+                <Icon icon="lucide:database" className="text-sky-400 text-lg" />
+                <span>CSDL &amp; Công cụ</span>
               </div>
               <div className="space-y-3 font-mono text-xs text-slate-300">
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
-                  <div className="font-bold text-white">Gemini API</div>
-                  <div className="text-[11px] text-slate-400">GenAI SDK Streaming</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">MySQL &amp; SQLite</div>
+                  <div className="text-[11px] text-slate-400">3NF Schema, Indexing (&lt;1s / 5k+ rows)</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
-                  <div className="font-bold text-white">Git & GitHub</div>
-                  <div className="text-[11px] text-slate-400">Branching, Commits</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">PostgreSQL (Supabase)</div>
+                  <div className="text-[11px] text-slate-400">Relational &amp; Cloud Database</div>
                 </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-amber-400/40 transition-colors">
-                  <div className="font-bold text-white">Postman / XAMPP</div>
-                  <div className="text-[11px] text-slate-400">API Debug & Apache</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">Git &amp; GitHub</div>
+                  <div className="text-[11px] text-slate-400">github.com/quyetbe · Teamwork</div>
                 </div>
-              </div>
-            </div>
-
-            {/* Software Engineering */}
-            <div className="glass-card rounded-2xl p-6 reveal-on-scroll stagger-5">
-              <div className="flex items-center gap-2 mb-4 text-white font-semibold">
-                <Icon icon="lucide:workflow" className="text-sky-400 text-lg" />
-                <span>SE Mindset</span>
-              </div>
-              <div className="space-y-3 font-mono text-xs text-slate-300">
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">OOP Principles</div>
-                  <div className="text-[11px] text-slate-400">Clean Architecture</div>
-                </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">DFD & Use Case</div>
-                  <div className="text-[11px] text-slate-400">Requirement Modeling</div>
-                </div>
-                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10 hover:border-sky-400/40 transition-colors">
-                  <div className="font-bold text-white">Waterfall & Spiral</div>
-                  <div className="text-[11px] text-slate-400">SDLC Process Models</div>
+                <div className="bg-[#0b1b30]/80 p-2.5 rounded-xl border border-sky-400/10">
+                  <div className="font-bold text-white">UML &amp; ERD · Testing</div>
+                  <div className="text-[11px] text-slate-400">Phân tích thiết kế &amp; Kiểm thử tự động</div>
                 </div>
               </div>
             </div>
@@ -1379,107 +1387,149 @@ export default function Page() {
             <div>
               <h2 className="mb-3 text-3xl font-bold md:text-4xl text-white">Dự án tiêu biểu</h2>
               <p className="text-slate-300 text-sm">
-                Các sản phẩm tôi đã trực tiếp xây dựng và tối ưu kiến trúc phần mềm.
+                Các sản phẩm Web, Desktop, AI &amp; Thị giác máy tính tôi trực tiếp xây dựng cùng mã nguồn trên GitHub.
               </p>
             </div>
-            <div className="flex gap-2">
-              {["all", "desktop", "web", "graphics"].map((cat) => (
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: "all", label: "Tất cả" },
+                { id: "web", label: "Web & Backend" },
+                { id: "ai", label: "AI & CV" },
+                { id: "desktop", label: "Desktop & Java" },
+                { id: "graphics", label: "3D Graphics" },
+              ].map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setSelectedFilter(cat)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-all ${
-                    selectedFilter === cat
+                  key={cat.id}
+                  onClick={() => setSelectedFilter(cat.id)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                    selectedFilter === cat.id
                       ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/30 font-bold"
                       : "bg-white/5 text-slate-400 hover:text-white"
                   }`}
                 >
-                  {cat === "all" ? "Tất cả" : cat}
+                  {cat.label}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {/* PetShop Pro */}
-            <div className="glass-card flex flex-col justify-between rounded-2xl p-7 transition-all hover:border-sky-400/50 reveal-on-scroll stagger-1">
-              <div>
-                <div className="mb-3 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span className="text-sky-400 font-semibold">Desktop & AI</span>
-                  <span>03/2026 – 04/2026</span>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "CineStar Cinema — Đặt vé & Suất chiếu",
+                category: "Web & Backend",
+                cats: ["web"],
+                period: "10/2026 – 12/2026",
+                desc: "Web đặt vé rạp chiếu phim kiến trúc MVC, phân quyền RBAC 4 vai trò, thuật toán chống xung đột suất chiếu AJAX, khóa ghế 5 phút, vé QR chống gian lận & 16 test cases tự động.",
+                tags: ["Node.js", "Express 5", "SQLite 3NF", "EJS", "QRCode"],
+                github: "https://github.com/quyetbe/cinema-booking-system",
+                accent: "sky",
+              },
+              {
+                title: "Khử nhiễu Ảnh & Phát hiện Biên Sobel",
+                category: "AI & Computer Vision",
+                cats: ["ai", "web"],
+                period: "10/2026 – 11/2026",
+                desc: "Tự cài đặt bằng NumPy tích chập 2D, lọc Trung bình, Trung vị 3×3/5×5/7×7 & biên Sobel 3×3 (sai số 0.0 vs OpenCV), 108 kịch bản thực nghiệm & Web Demo FastAPI.",
+                tags: ["Python 3", "NumPy", "FastAPI", "OpenCV", "Matplotlib"],
+                github: "https://github.com/quyetbe/spatial-image-denoising-sobel",
+                accent: "emerald",
+              },
+              {
+                title: "Quản lý Thời khóa biểu & Phòng học",
+                category: "Desktop & Java",
+                cats: ["desktop"],
+                period: "09/2026 – 10/2026",
+                desc: "Ứng dụng Desktop Java Swing & MySQL theo kiến trúc 5 tầng; phân quyền RBAC, băm mật khẩu SHA-256 và thuật toán tự động phát hiện xung đột lịch phòng học.",
+                tags: ["Java Swing", "MySQL", "RBAC", "SHA-256"],
+                github: "https://github.com/quyetbe/university-timetable-management",
+                accent: "amber",
+              },
+              {
+                title: "PetShop Pro — Cửa hàng Thú cưng AI",
+                category: "Desktop & AI",
+                cats: ["desktop", "ai"],
+                period: "07/2026 – 09/2026",
+                desc: "Phần mềm POS, quản lý kho, xuất hóa đơn PDF & bản Web; tối ưu SQLite 5.000+ bản ghi <1s và tích hợp Google Gemini API streaming trên QThread.",
+                tags: ["Python", "PyQt6", "SQLite", "Gemini API"],
+                github: "https://github.com/quyetbe/pet-hakai-ecommerce",
+                accent: "sky",
+              },
+              {
+                title: "Phân loại Email Rác (Spam Classification)",
+                category: "AI & ML",
+                cats: ["ai", "web"],
+                period: "08/2026 – 09/2026",
+                desc: "Tự cài đặt Multinomial Naïve Bayes (Python, NumPy); xây dựng giao diện Desktop (Tkinter) và Web Dashboard kết nối qua REST API.",
+                tags: ["Python", "NumPy", "Tkinter", "REST API"],
+                github: "https://github.com/quyetbe",
+                accent: "amber",
+              },
+              {
+                title: "3D Stage Graphics Simulation",
+                category: "3D & OpenGL",
+                cats: ["graphics"],
+                period: "03/2026 – 04/2026",
+                desc: "Ứng dụng mô phỏng sân khấu 3D bằng C++/OpenGL với hệ thống ánh sáng Phong Lighting, camera tự do và đèn spotlight chuyển động ở 60 FPS.",
+                tags: ["C++", "OpenGL", "GLUT", "Phong Lighting"],
+                github: "https://github.com/quyetbe",
+                accent: "emerald",
+              },
+            ]
+              .filter((p) => selectedFilter === "all" || p.cats.includes(selectedFilter))
+              .map((project, idx) => (
+                <div
+                  key={project.title}
+                  className={`glass-card flex flex-col justify-between rounded-2xl p-7 transition-all hover:border-sky-400/50 reveal-on-scroll stagger-${(idx % 3) + 1}`}
+                >
+                  <div>
+                    <div className="mb-3 flex items-center justify-between text-xs font-mono text-slate-400">
+                      <span className="text-sky-400 font-semibold">{project.category}</span>
+                      <span>{project.period}</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
+                    <p className="text-xs text-slate-300 mb-4 leading-relaxed">{project.desc}</p>
+                    <div className="flex flex-wrap gap-1 mb-6">
+                      {project.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded bg-[#0b1b30] px-2 py-0.5 text-[10px] font-mono text-sky-400 border border-sky-400/20"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full rounded-xl bg-white/5 py-2.5 text-center text-xs font-semibold text-white hover:bg-sky-500 hover:text-slate-950 transition-colors inline-flex items-center justify-center gap-2"
+                  >
+                    <Icon icon="lucide:github" className="text-sm" />
+                    <span>Xem mã nguồn trên GitHub</span>
+                  </a>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">PetShop Pro</h3>
-                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  Phần mềm quản lý cửa hàng thú cưng PyQt6 + SQLite (5.000+ bản ghi &lt;1s) và AI Assistant streaming với Google Gemini API.
-                </p>
-                <div className="flex flex-wrap gap-1 mb-6">
-                  {["Python", "PyQt6", "SQLite", "Gemini API"].map((t) => (
-                    <span key={t} className="rounded bg-[#0b1b30] px-2 py-0.5 text-[10px] font-mono text-sky-400 border border-sky-400/20">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <a
-                href="#contact"
-                className="w-full rounded-xl bg-white/5 py-2.5 text-center text-xs font-semibold text-white hover:bg-sky-500 hover:text-slate-950 transition-colors"
-              >
-                Chi tiết dự án
-              </a>
-            </div>
+              ))}
+          </div>
 
-            {/* Student Grade System */}
-            <div className="glass-card flex flex-col justify-between rounded-2xl p-7 transition-all hover:border-amber-400/50 reveal-on-scroll stagger-2">
-              <div>
-                <div className="mb-3 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span className="text-amber-400 font-semibold">Full-stack Web</span>
-                  <span>11/2025 – 01/2026</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">Student Grade System</h3>
-                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  Website quản lý điểm và học vụ theo chuẩn 3NF, phân quyền 3 cấp (Admin, Giảng viên, Sinh viên) và quy đổi điểm tích lũy GPA.
-                </p>
-                <div className="flex flex-wrap gap-1 mb-6">
-                  {["PHP", "MySQL 3NF", "Bootstrap", "Apache"].map((t) => (
-                    <span key={t} className="rounded bg-[#0b1b30] px-2 py-0.5 text-[10px] font-mono text-amber-400 border border-amber-400/20">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <a
-                href="#contact"
-                className="w-full rounded-xl bg-white/5 py-2.5 text-center text-xs font-semibold text-white hover:bg-amber-400 hover:text-slate-950 transition-colors"
-              >
-                Chi tiết dự án
-              </a>
+          {/* Dự án khác & Mã nguồn mở */}
+          <div className="mt-10 glass-card rounded-2xl p-6 border border-sky-400/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-mono text-sky-400 mb-1">Dự án khác &amp; Mã nguồn mở (2023 – Hiện tại)</div>
+              <p className="text-sm text-slate-300">
+                Web quản lý điểm sinh viên (PHP/MySQL 3NF), nhận diện biển báo giao thông (YOLOv8) &amp; các đồ án nhóm EAUT.
+              </p>
             </div>
-
-            {/* 3D Stage Graphics */}
-            <div className="glass-card flex flex-col justify-between rounded-2xl p-7 transition-all hover:border-emerald-400/50 reveal-on-scroll stagger-3">
-              <div>
-                <div className="mb-3 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span className="text-emerald-400 font-semibold">3D & OpenGL</span>
-                  <span>03/2026 – 04/2026</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">3D Stage Simulation</h3>
-                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  Ứng dụng mô phỏng sân khấu 3D với hệ thống ánh sáng Phong Lighting, camera không gian tự do và đèn spotlight chuyển động ở 60 FPS.
-                </p>
-                <div className="flex flex-wrap gap-1 mb-6">
-                  {["C++", "OpenGL", "GLUT", "Phong Lighting"].map((t) => (
-                    <span key={t} className="rounded bg-[#0b1b30] px-2 py-0.5 text-[10px] font-mono text-emerald-400 border border-emerald-400/20">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <a
-                href="#contact"
-                className="w-full rounded-xl bg-white/5 py-2.5 text-center text-xs font-semibold text-white hover:bg-emerald-400 hover:text-slate-950 transition-colors"
-              >
-                Chi tiết dự án
-              </a>
-            </div>
+            <a
+              href="https://github.com/quyetbe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-sky-400/35 bg-sky-500/10 px-5 py-2.5 text-xs font-bold text-sky-300 hover:bg-sky-400 hover:text-slate-950 transition-all"
+            >
+              <Icon icon="lucide:github" className="text-base" />
+              <span>github.com/quyetbe</span>
+            </a>
           </div>
         </div>
       </section>
@@ -1489,11 +1539,11 @@ export default function Page() {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-16 text-center reveal-on-scroll">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs font-mono font-semibold text-sky-400 uppercase tracking-wider mb-3">
-              Học vấn & Phương pháp
+              Học vấn &amp; Định hướng
             </div>
-            <h2 className="mb-4 text-3xl font-bold md:text-5xl text-white">Nền tảng đào tạo & Tư duy kỹ sư</h2>
+            <h2 className="mb-4 text-3xl font-bold md:text-5xl text-white">Nền tảng đào tạo &amp; Tư duy kỹ sư</h2>
             <p className="mx-auto max-w-xl text-base text-slate-300">
-              Sự kết hợp giữa kiến thức học thuật chính quy tại trường đại học và tinh thần tự học, xây dựng sản phẩm thực tế.
+              Kết hợp kiến thức học thuật chính quy tại Trường Đại học Công nghệ Đông Á cùng mục tiêu nghề nghiệp rõ ràng.
             </p>
           </div>
 
@@ -1505,103 +1555,92 @@ export default function Page() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 px-3 py-1 text-xs font-mono font-semibold text-sky-400">
                     Học vấn chính quy
                   </span>
-                  <span className="text-xs font-mono text-slate-400">2023 — 2028</span>
+                  <span className="text-xs font-mono text-slate-400">2023 – 2028</span>
                 </div>
 
                 <div className="min-h-[64px] mb-6">
-                  <h3 className="text-xl font-bold text-white mb-1">Đại học Công nghệ Đông Á</h3>
-                  <p className="text-xs text-slate-300">Kỹ thuật Phần mềm / CNTT</p>
+                  <h3 className="text-xl font-bold text-white mb-1">Trường Đại học Công nghệ Đông Á</h3>
+                  <p className="text-xs text-slate-300">Công nghệ Thông tin — Kỹ thuật Phần mềm</p>
                 </div>
 
                 <ul className="space-y-4 mb-8 text-sm text-slate-300">
                   <li className="flex items-start gap-3">
                     <Icon icon="lucide:check" className="text-sky-400 text-base mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-semibold text-white text-xs">Cấu trúc dữ liệu & Thuật toán</div>
-                      <div className="text-[12px] text-slate-400">Nền tảng phân tích và tối ưu thuật toán.</div>
+                      <div className="font-semibold text-white text-xs">OOP &amp; Cấu trúc dữ liệu, Giải thuật</div>
+                      <div className="text-[12px] text-slate-400">Nền tảng lập trình hướng đối tượng &amp; tối ưu thuật toán.</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <Icon icon="lucide:check" className="text-sky-400 text-base mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-semibold text-white text-xs">Hệ quản trị CSDL quan hệ</div>
-                      <div className="text-[12px] text-slate-400">Thiết kế schema và chuẩn hóa 3NF.</div>
+                      <div className="font-semibold text-white text-xs">Cơ sở dữ liệu &amp; Chuẩn hóa 3NF</div>
+                      <div className="text-[12px] text-slate-400">MySQL, SQLite, PostgreSQL (Supabase).</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <Icon icon="lucide:check" className="text-sky-400 text-base mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-semibold text-white text-xs">Lập trình Hướng đối tượng</div>
-                      <div className="text-[12px] text-slate-400">Bốn trụ cột OOP và kiến trúc mã nguồn.</div>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Icon icon="lucide:check" className="text-sky-400 text-base mt-0.5 shrink-0" />
-                    <div>
-                      <div className="font-semibold text-white text-xs">Đồ họa máy tính & 3D</div>
-                      <div className="text-[12px] text-slate-400">Pipeline đồ họa, OpenGL và Phong lighting.</div>
+                      <div className="font-semibold text-white text-xs">Phân tích thiết kế hệ thống (UML, ERD)</div>
+                      <div className="text-[12px] text-slate-400">Use Case, Activity, ERD và kiểm thử phần mềm.</div>
                     </div>
                   </li>
                 </ul>
               </div>
 
               <div className="w-full h-11 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
-                Học phần chuyên ngành
+                Hoài Đức, Hà Nội · EAUT
               </div>
             </div>
 
-            {/* Pillar 2: Featured Role */}
+            {/* Pillar 2: Career Goals */}
             <div className="glass-card flex flex-col justify-between rounded-2xl p-8 h-full border border-sky-400/50 bg-[#0a182e]/80 shadow-[0_0_40px_-10px_rgba(14,165,233,0.3)] transition-all hover:-translate-y-1 reveal-on-scroll stagger-2">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-mono font-semibold text-emerald-400">
                     Mục tiêu nghề nghiệp
                   </span>
-                  <span className="text-xs font-mono text-emerald-400 font-semibold">Thực chiến</span>
+                  <span className="text-xs font-mono text-emerald-400 font-semibold">Sẵn sàng</span>
                 </div>
 
                 <div className="min-h-[64px] mb-6">
-                  <h3 className="text-xl font-bold text-white mb-1">Software Developer</h3>
-                  <p className="text-xs text-slate-300">Full-stack · Desktop · AI Enthusiast</p>
+                  <h3 className="text-xl font-bold text-white mb-1">Thực tập sinh Lập trình</h3>
+                  <p className="text-xs text-slate-300">Backend · Full-stack · Python</p>
                 </div>
 
                 <ul className="space-y-4 mb-8 text-sm text-slate-200">
                   <li className="flex items-start gap-3">
-                    <Icon icon="lucide:check" className="text-emerald-400 text-base mt-0.5 shrink-0" />
+                    <Icon icon="lucide:target" className="text-emerald-400 text-base mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-semibold text-white text-xs">Desktop GUI PyQt6/Python</div>
-                      <div className="text-[12px] text-slate-400">Xây dựng ứng dụng desktop đa luồng mượt mà.</div>
+                      <div className="font-semibold text-white text-xs">Mục tiêu ngắn hạn</div>
+                      <div className="text-[12px] text-slate-400">Vận dụng Node.js, Java, Python và CSDL vào dự án thực tế, rèn luyện quy trình chuyên nghiệp.</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Icon icon="lucide:check" className="text-emerald-400 text-base mt-0.5 shrink-0" />
+                    <Icon icon="lucide:trending-up" className="text-emerald-400 text-base mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-semibold text-white text-xs">Tích hợp Gemini AI API</div>
-                      <div className="text-[12px] text-slate-400">Ứng dụng GenAI streaming giải quyết bài toán.</div>
+                      <div className="font-semibold text-white text-xs">Mục tiêu dài hạn (2–3 năm)</div>
+                      <div className="text-[12px] text-slate-400">Phát triển thành Lập trình viên Full-stack vững chuyên môn.</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Icon icon="lucide:check" className="text-emerald-400 text-base mt-0.5 shrink-0" />
+                    <Icon icon="lucide:heart" className="text-emerald-400 text-base mt-0.5 shrink-0" />
                     <div>
-                      <div className="font-semibold text-white text-xs">Thiết kế CSDL chuẩn 3NF</div>
-                      <div className="text-[12px] text-slate-400">Cấu trúc dữ liệu toàn vẹn, truy vấn &lt;1s.</div>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Icon icon="lucide:check" className="text-emerald-400 text-base mt-0.5 shrink-0" />
-                    <div>
-                      <div className="font-semibold text-white text-xs">Sẵn sàng tham gia dự án</div>
-                      <div className="text-[12px] text-slate-400">Thực tập sinh và phát triển phần mềm.</div>
+                      <div className="font-semibold text-white text-xs">Sở thích</div>
+                      <div className="text-[12px] text-slate-400">Nghiên cứu công nghệ mới &amp; AI Agents · Mã nguồn mở · Nghe nhạc / Chơi game.</div>
                     </div>
                   </li>
                 </ul>
               </div>
 
               <a
-                href="#contact"
-                className="w-full h-11 flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 text-xs font-bold text-slate-950 shadow-md shadow-sky-500/25 transition-all hover:opacity-95"
+                href="CVNguyenManhQuyet.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 text-xs font-bold text-slate-950 shadow-md shadow-sky-500/25 transition-all hover:opacity-95"
               >
-                Liên hệ hợp tác / Tuyển dụng
+                <Icon icon="lucide:file-down" className="text-sm" />
+                <span>Xem / Tải CV (PDF)</span>
               </a>
             </div>
 
@@ -1625,35 +1664,35 @@ export default function Page() {
                     <span className="font-mono text-xs font-bold text-amber-400 mt-0.5">01</span>
                     <div>
                       <div className="font-semibold text-white text-xs">Understand</div>
-                      <div className="text-[12px] text-slate-400">Phân tích bản chất và yêu cầu cốt lõi bài toán.</div>
+                      <div className="text-[12px] text-slate-400">Phân tích bản chất nghiệp vụ và yêu cầu cốt lõi bài toán.</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="font-mono text-xs font-bold text-amber-400 mt-0.5">02</span>
                     <div>
                       <div className="font-semibold text-white text-xs">Design</div>
-                      <div className="text-[12px] text-slate-400">Quy hoạch kiến trúc, DFD và schema 3NF.</div>
+                      <div className="text-[12px] text-slate-400">Quy hoạch kiến trúc MVC/5 tầng, UML, ERD và schema 3NF.</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="font-mono text-xs font-bold text-amber-400 mt-0.5">03</span>
                     <div>
                       <div className="font-semibold text-white text-xs">Build</div>
-                      <div className="text-[12px] text-slate-400">Lập trình chuẩn OOP, code sạch, dễ bảo trì.</div>
+                      <div className="text-[12px] text-slate-400">Lập trình chuẩn OOP, phân quyền RBAC, bảo mật &amp; code sạch.</div>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="font-mono text-xs font-bold text-amber-400 mt-0.5">04</span>
                     <div>
                       <div className="font-semibold text-white text-xs">Improve</div>
-                      <div className="text-[12px] text-slate-400">Kiểm thử, đo đạc thời gian chạy và tối ưu hóa.</div>
+                      <div className="text-[12px] text-slate-400">Kiểm thử tự động, đối chiếu độ chính xác và tối ưu hóa.</div>
                     </div>
                   </li>
                 </ul>
               </div>
 
               <div className="w-full h-11 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
-                Clean Architecture
+                Clean Architecture &amp; Testing
               </div>
             </div>
           </div>
@@ -1671,19 +1710,19 @@ export default function Page() {
             Tôi luôn sẵn sàng cho các cơ hội thực tập, cộng tác phát triển phần mềm desktop, web hoặc tích hợp AI. Hãy kết nối qua các kênh dưới đây.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 text-left reveal-on-scroll stagger-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 text-left reveal-on-scroll stagger-1">
             <div className="glass-card rounded-2xl p-6 border-sky-900/40 flex flex-col justify-between">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400">
                   <Icon icon="lucide:mail" className="text-xl" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-400 font-mono">Email trực tiếp</div>
-                  <div className="text-sm font-semibold text-white">manhquyet.vtby@email.com</div>
+                  <div className="text-sm font-semibold text-white truncate">quyetnm.it@gmail.com</div>
                 </div>
               </div>
               <div className="flex items-center gap-2 pt-3 border-t border-sky-900/50">
-                <a href="mailto:manhquyet.vtby@email.com" className="flex-1 rounded-xl bg-sky-500 py-2 text-center text-xs font-bold text-slate-950 hover:bg-sky-400 transition-colors shadow-sm">
+                <a href="mailto:quyetnm.it@gmail.com" className="flex-1 rounded-xl bg-sky-500 py-2 text-center text-xs font-bold text-slate-950 hover:bg-sky-400 transition-colors shadow-sm">
                   Gửi thư
                 </a>
               </div>
@@ -1702,6 +1741,23 @@ export default function Page() {
               <div className="flex items-center gap-2 pt-3 border-t border-sky-900/50">
                 <a href="tel:0862140010" className="flex-1 rounded-xl bg-amber-400 py-2 text-center text-xs font-bold text-slate-950 hover:bg-amber-300 transition-colors shadow-sm">
                   Gọi ngay
+                </a>
+              </div>
+            </div>
+
+            <div className="glass-card rounded-2xl p-6 border-sky-900/40 flex flex-col justify-between">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-400">
+                  <Icon icon="lucide:github" className="text-xl" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs text-slate-400 font-mono">GitHub &amp; Mã nguồn mở</div>
+                  <div className="text-sm font-semibold text-white truncate">github.com/quyetbe</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pt-3 border-t border-sky-900/50">
+                <a href="https://github.com/quyetbe" target="_blank" rel="noopener noreferrer" className="flex-1 rounded-xl bg-emerald-400 py-2 text-center text-xs font-bold text-slate-950 hover:bg-emerald-300 transition-colors shadow-sm">
+                  Mở GitHub
                 </a>
               </div>
             </div>
@@ -1799,9 +1855,18 @@ export default function Page() {
               </span>
             </a>
             <p className="max-w-md text-sm text-slate-400 leading-relaxed mb-6">
-              Building practical software with clean architecture and modern technologies. Sinh viên Kỹ thuật Phần mềm — Trường Đại học Công nghệ Đông Á.
+              Thực tập sinh Lập trình Phần mềm (Backend / Full-stack / Python). Sinh viên Công nghệ Thông tin — Kỹ thuật Phần mềm, Trường Đại học Công nghệ Đông Á (2023 – 2028).
             </p>
             <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://github.com/quyetbe"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-card flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-all hover:text-emerald-400 hover:border-emerald-400/50 hover:scale-105"
+                title="GitHub"
+              >
+                <Icon icon="lucide:github" className="text-lg" />
+              </a>
               <a
                 href="https://www.facebook.com/share/1JjB664M2C/"
                 target="_blank"
@@ -1839,7 +1904,7 @@ export default function Page() {
                 Zalo
               </a>
               <a
-                href="mailto:manhquyet.vtby@email.com"
+                href="mailto:quyetnm.it@gmail.com"
                 className="glass-card flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-all hover:text-sky-400 hover:border-sky-400/50 hover:scale-105"
                 title="Gửi Email"
               >
@@ -1854,16 +1919,18 @@ export default function Page() {
               <li><a href="#about" className="transition-colors hover:text-sky-300">Về tôi</a></li>
               <li><a href="#skills" className="transition-colors hover:text-sky-300">Kỹ năng</a></li>
               <li><a href="#projects" className="transition-colors hover:text-sky-300">Dự án tiêu biểu</a></li>
-              <li><a href="#education" className="transition-colors hover:text-sky-300">Học vấn & Tư duy</a></li>
+              <li><a href="#education" className="transition-colors hover:text-sky-300">Học vấn &amp; Tư duy</a></li>
+              <li><a href="CVNguyenManhQuyet.pdf" target="_blank" rel="noopener noreferrer" className="transition-colors text-amber-300 hover:text-amber-200">Tải CV (PDF)</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="mb-4 font-semibold text-white text-sm">Liên hệ</h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
-              <li><a href="mailto:manhquyet.vtby@email.com" className="transition-colors hover:text-sky-300">manhquyet.vtby@email.com</a></li>
+              <li><a href="mailto:quyetnm.it@gmail.com" className="transition-colors hover:text-sky-300">quyetnm.it@gmail.com</a></li>
               <li><a href="tel:0862140010" className="transition-colors hover:text-sky-300">0862 140 010</a></li>
-              <li><span className="text-slate-500">Bắc Ninh / Hà Nội, Việt Nam</span></li>
+              <li><a href="https://github.com/quyetbe" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-emerald-300">github.com/quyetbe</a></li>
+              <li><span className="text-slate-500">Hoài Đức, Hà Nội, Việt Nam</span></li>
             </ul>
           </div>
         </div>
