@@ -897,7 +897,7 @@ export default function Page() {
             </button>
 
             <a
-              href="CVNguyenManhQuyet.pdf"
+              href="CVNguyenManhQuyet2Cot.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-4 py-2 text-xs font-semibold text-amber-300 transition-all duration-300 hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
@@ -1020,7 +1020,7 @@ export default function Page() {
               />
             </a>
             <a
-              href="CVNguyenManhQuyet.pdf"
+              href="CVNguyenManhQuyet2Cot.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="glass-card inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold text-amber-300 border border-amber-400/35 transition-all duration-300 hover:bg-amber-400 hover:text-slate-950"
@@ -1501,7 +1501,7 @@ export default function Page() {
               </div>
 
               <a
-                href="CVNguyenManhQuyet.pdf"
+                href="CVNguyenManhQuyet2Cot.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 text-xs font-bold text-slate-950 shadow-md shadow-sky-500/25 transition-all hover:opacity-95"
@@ -1787,7 +1787,7 @@ export default function Page() {
               <li><a href="#skills" className="transition-colors hover:text-sky-300">Kỹ năng</a></li>
               <li><a href="#projects" className="transition-colors hover:text-sky-300">Dự án tiêu biểu</a></li>
               <li><a href="#education" className="transition-colors hover:text-sky-300">Học vấn &amp; Tư duy</a></li>
-              <li><a href="CVNguyenManhQuyet.pdf" target="_blank" rel="noopener noreferrer" className="transition-colors text-amber-300 hover:text-amber-200">Tải CV (PDF)</a></li>
+              <li><a href="CVNguyenManhQuyet2Cot.pdf" target="_blank" rel="noopener noreferrer" className="transition-colors text-amber-300 hover:text-amber-200">Tải CV (PDF)</a></li>
             </ul>
           </div>
 

@@ -1,6 +1,6 @@
 /**
  * Dữ liệu chi tiết cho Portfolio của NGUYỄN MẠNH QUYẾT
- * Đồng bộ 100% với CV (CVNguyenManhQuyet.pdf) & các dự án thực tế.
+ * Đồng bộ 100% với CV (CVNguyenManhQuyet2Cot.pdf) & các dự án thực tế.
  */
 
 const PORTFOLIO_DATA = {
@@ -16,7 +16,7 @@ const PORTFOLIO_DATA = {
     location: "Hoài Đức, Hà Nội",
     github: "https://github.com/quyetbe",
     githubDisplay: "github.com/quyetbe",
-    cvUrl: "CVNguyenManhQuyet.pdf",
+    cvUrl: "CVNguyenManhQuyet2Cot.pdf",
     careerGoals: {
       shortTerm: "Ứng tuyển vị trí Thực tập sinh Lập trình Phần mềm để vận dụng kiến thức về Node.js, Java, Python và CSDL vào dự án thực tế, rèn luyện quy trình phát triển chuyên nghiệp.",
       longTerm: "Phát triển thành Lập trình viên Full-stack vững chuyên môn trong 2–3 năm tới."
